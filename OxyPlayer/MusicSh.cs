@@ -109,7 +109,11 @@ namespace OxyPlayer
 
                 }
 
-                catch { }
+                catch 
+                {
+                    mi.lrcsheet = new Dictionary<float, string>();
+                    mi.lrcsheet.Add(0, $"{mi.Artist} - {mi.Title}\r");
+                }
                 
             }
 
