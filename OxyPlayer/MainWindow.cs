@@ -145,7 +145,7 @@ namespace OxyPlayer
             {
                 this.Invoke(new Action(() =>
                 {
-                    switch ((SystemMediaTransportControlsButton)musicPlayer.SMTCObj.Pressed)
+                    switch (args.Button)
                     {
                         case SystemMediaTransportControlsButton.Play:
                             uiSymbolButton1_Click(new object(), new EventArgs());
@@ -164,7 +164,7 @@ namespace OxyPlayer
             }
             else
             {
-                switch ((SystemMediaTransportControlsButton)musicPlayer.SMTCObj.Pressed)
+                switch (args.Button)
                 {
                     case SystemMediaTransportControlsButton.Play:
                         uiSymbolButton1_Click(new object(), new EventArgs());
