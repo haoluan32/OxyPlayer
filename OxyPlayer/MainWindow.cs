@@ -31,7 +31,7 @@ namespace OxyPlayer
         DesktopLyrics desktopLyrics = new DesktopLyrics();
 
         Setting setting = new Setting();
-        
+
 
         bool inputSearch_Changed = false;
         int searchDelayCount;
@@ -54,7 +54,7 @@ namespace OxyPlayer
             if (Ldbc.getAllMusicFloders().Count() == 0)
             {
                 Ldbc.addMusicFlodersTable(Environment.GetFolderPath(Environment.SpecialFolder.MyMusic));
-                await Ldbc.UpdateSongsTableAsync(); 
+                await Ldbc.UpdateSongsTableAsync();
             }
             if (OxySettings.Default.UpdateOnStartup)
             {
@@ -91,7 +91,7 @@ namespace OxyPlayer
             desktopLyrics.uiSymbolButtonLockDesktopLyrics.Click += uiSymbolButtonLockDesktopLyrics_Click;
 
             desktopLyrics.Visible = !OxySettings.Default.ShownDesklopLyrics;
-            uiSymbolButtonShowDesktopLyrics_Click(new object(),new EventArgs());
+            uiSymbolButtonShowDesktopLyrics_Click(new object(), new EventArgs());
 
             desktopLyrics.LockDesktopLyric = !OxySettings.Default.LockDesktopLyrics;
             uiSymbolButtonLockDesktopLyrics_Click(new object(), new EventArgs());
@@ -104,11 +104,11 @@ namespace OxyPlayer
             InitTreeNode_DB();
             spinDBIndexing.Visible = false;
 
-            if (OxySettings.Default.PreviousSong!=null&&System.IO.File.Exists(OxySettings.Default.PreviousSong.Address))
+            if (OxySettings.Default.PreviousSong != null && System.IO.File.Exists(OxySettings.Default.PreviousSong.Address))
                 playMusic(OxySettings.Default.PreviousSong, false);
 
             if (AppInfo.Default.IsTesing)
-                 labelVersion.Text = $"{AppInfo.Default.VersionFull} ({AppInfo.Default.VersionPrefix})";
+                labelVersion.Text = $"{AppInfo.Default.VersionFull} ({AppInfo.Default.VersionPrefix})";
         }
 
         private void treeView1_MouseDoubleClick(object sender, MouseEventArgs e)
@@ -116,9 +116,9 @@ namespace OxyPlayer
             this.playMusic(((TreeNodeWithInfo)treeViewPlaylist.SelectedNode).SongInfo);
         }
 
-        private void playMusic(Song song,bool play=true)
+        private void playMusic(Song song, bool play = true)
         {
-            
+
             nowPlaying_musicinfo = MusicSh.GetMusicInfo(song.Address);
             uiLabelTitle.Text = nowPlaying_musicinfo.Title;
             uiLabelArtist.Text = nowPlaying_musicinfo.Artist;
@@ -136,7 +136,50 @@ namespace OxyPlayer
         }
         private void MainWindow_Load(object sender, EventArgs e)
         {
-           
+            musicPlayer.SMTCObj.SMTCObject.ButtonPressed += SMTC_event_ButtonPressed;
+        }
+
+        private void SMTC_event_ButtonPressed(SystemMediaTransportControls sender, SystemMediaTransportControlsButtonPressedEventArgs args)
+        {
+            if (this.InvokeRequired)
+            {
+                this.Invoke(new Action(() =>
+                {
+                    switch (args.Button)
+                    {
+                        case SystemMediaTransportControlsButton.Play:
+                            uiSymbolButton1_Click(new object(), new EventArgs());
+                            break;
+                        case SystemMediaTransportControlsButton.Pause:
+                            uiSymbolButton1_Click(new object(), new EventArgs());
+                            break;
+                        case SystemMediaTransportControlsButton.Next:
+                            uiSymbolButtonNext_Click(new object(), new EventArgs());
+                            break;
+                        case SystemMediaTransportControlsButton.Previous:
+                            uiSymbolButtonBefore_Click(new object(), new EventArgs());
+                            break;
+                    }
+                }));
+            }
+            else
+            {
+                switch (args.Button)
+                {
+                    case SystemMediaTransportControlsButton.Play:
+                        uiSymbolButton1_Click(new object(), new EventArgs());
+                        break;
+                    case SystemMediaTransportControlsButton.Pause:
+                        uiSymbolButton1_Click(new object(), new EventArgs());
+                        break;
+                    case SystemMediaTransportControlsButton.Next:
+                        uiSymbolButtonNext_Click(new object(), new EventArgs());
+                        break;
+                    case SystemMediaTransportControlsButton.Previous:
+                        uiSymbolButtonBefore_Click(new object(), new EventArgs());
+                        break;
+                }
+            }
         }
 
         private void TimeTrackTimer_Tick(object sender, EventArgs e)
@@ -157,27 +200,6 @@ namespace OxyPlayer
                     desktopLyrics.UpdateLyrics(uiScrollingTextLyrics.Text);
                 }
                 
-            }
-
-
-            if(musicPlayer.SMTCObj.Pressed!=255)
-            {
-                switch ((SystemMediaTransportControlsButton)musicPlayer.SMTCObj.Pressed)
-                {
-                    case SystemMediaTransportControlsButton.Play:
-                        uiSymbolButton1_Click(new object(), new EventArgs());
-                        break;
-                    case SystemMediaTransportControlsButton.Pause:
-                        uiSymbolButton1_Click(new object(), new EventArgs());
-                        break;
-                    case SystemMediaTransportControlsButton.Next:
-                        uiSymbolButtonNext_Click(new object(), new EventArgs());
-                        break;
-                    case SystemMediaTransportControlsButton.Previous:
-                        uiSymbolButtonBefore_Click(new object(), new EventArgs());
-                        break;
-                }
-                musicPlayer.SMTCObj.Pressed = 255;
             }
 
             if(uiTrackBarTimeTrack.Value==uiTrackBarTimeTrack.MaxValue)

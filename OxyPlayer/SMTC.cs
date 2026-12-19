@@ -46,12 +46,6 @@ namespace OxyPlayer
             __smtc.IsNextEnabled = true;
             __smtc.IsPreviousEnabled = true;
 
-            __smtc.ButtonPressed += __smtc_ButtonPressed;
-        }
-
-        private void __smtc_ButtonPressed(SystemMediaTransportControls sender, SystemMediaTransportControlsButtonPressedEventArgs args)
-        {
-            Pressed = (int)args.Button;
         }
 
         public SystemMediaTransportControls SMTCObject
