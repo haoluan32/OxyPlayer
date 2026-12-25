@@ -11,7 +11,7 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace OxyPlayer
+namespace OxyPlayer_net9
 {
     public class Song
     {
@@ -105,7 +105,7 @@ namespace OxyPlayer
 
                         Song song = MusicSh.GetSongInfo(afi.FullName);
                         song.Exist = true;
-                        table.Insert(song);                            
+                        table.Insert(song);                           
                     }
                 }            
                 table.DeleteMany(x => x.Exist == false);
